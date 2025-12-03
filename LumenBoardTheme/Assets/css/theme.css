@@ -1,0 +1,2524 @@
+/* ==========================================================================
+   LumenBoardTheme — theme.css
+   Version : 1.0.0
+   ==========================================================================
+
+   Structure :
+   1.  Tokens (CSS variables)
+   2.  Base
+   3.  Layout
+   4.  Navigation / Header
+   5.  Sidebar
+   6.  Board (columns + swimlanes)
+   7.  Cards (task-board)
+   8.  Task detail
+   9.  Forms
+   10. Tables
+   11. Buttons
+   12. Alerts & badges
+   13. Pagination
+   14. Modals
+   15. Login
+   16. Dashboard & Project list
+   17. Wiki plugin
+   18. Image slideshow
+   19. Responsive
+   20. Dark mode (prefers-color-scheme)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --mkt-bg:              #f8fafc;
+  --mkt-surface:         #ffffff;
+  --mkt-surface-muted:   #f1f5f9;
+  --mkt-surface-hover:   #f8fafc;
+  --mkt-border:          #e2e8f0;
+  --mkt-border-strong:   #cbd5e1;
+
+  --mkt-text:            #0f172a;
+  --mkt-text-muted:      #64748b;
+  --mkt-text-soft:       #94a3b8;
+
+  --mkt-primary:         #2563eb;
+  --mkt-primary-hover:   #1d4ed8;
+  --mkt-primary-soft:    #dbeafe;
+  --mkt-primary-text:    #ffffff;
+
+  --mkt-danger:          #dc2626;
+  --mkt-danger-soft:     #fee2e2;
+  --mkt-warning:         #d97706;
+  --mkt-warning-soft:    #fef3c7;
+  --mkt-success:         #16a34a;
+  --mkt-success-soft:    #dcfce7;
+
+  --mkt-radius-sm:       4px;
+  --mkt-radius-md:       8px;
+  --mkt-radius-lg:       12px;
+  --mkt-radius-xl:       16px;
+
+  --mkt-shadow-sm:       0 1px 2px rgba(15, 23, 42, 0.06);
+  --mkt-shadow-md:       0 4px 12px rgba(15, 23, 42, 0.08);
+  --mkt-shadow-lg:       0 8px 24px rgba(15, 23, 42, 0.10);
+
+  --mkt-font:            Inter, ui-sans-serif, system-ui, -apple-system,
+                         BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mkt-font-mono:       ui-monospace, "Cascadia Code", "Fira Code",
+                         "Courier New", monospace;
+
+  --mkt-transition:      160ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   Override Kanboard & Bootstrap native CSS variables so their components
+   (FA icons via --link-color-primary, panels, inputs, etc.) inherit our
+   design without extra selectors. Any future Kanboard version that uses
+   these variables will be automatically styled.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Kanboard light.css variables */
+  --body-background-color:       var(--mkt-bg);
+  --color-primary:               var(--mkt-text);
+  --color-light:                 var(--mkt-text-muted);
+  --color-medium:                var(--mkt-text-muted);
+  --color-dark:                  var(--mkt-text);
+
+  --link-color-primary:          var(--mkt-primary);
+  --link-color-focus:            var(--mkt-danger);
+  --link-color-hover:            var(--mkt-primary-hover);
+
+  --input-background-color:      var(--mkt-surface);
+  --input-border-color:          var(--mkt-border);
+  --input-placeholder-color:     var(--mkt-text-soft);
+  --input-focus-color:           var(--mkt-text);
+  --input-focus-border-color:    var(--mkt-primary);
+  --input-focus-shadow-color:    rgba(37, 99, 235, 0.18);
+
+  --input-addon-background-color: var(--mkt-surface-muted);
+  --input-addon-color:           var(--mkt-text-muted);
+
+  --panel-background-color:      var(--mkt-surface);
+  --panel-border-color:          var(--mkt-border);
+
+  --dropdown-background-color:   var(--mkt-surface);
+  --dropdown-border-color:       var(--mkt-border);
+  --dropdown-li-border-color:    var(--mkt-border);
+
+  --sidebar-border-color:        var(--mkt-border);
+
+  --header-background-color:     var(--mkt-surface);
+
+  --table-header-background-color:   var(--mkt-surface-muted);
+  --table-nth-background-color:      var(--mkt-surface);
+  --table-border-color:              var(--mkt-border);
+  --table-list-header-border-color:  var(--mkt-border);
+  --table-list-header-background-color: var(--mkt-surface-muted);
+  --table-list-nth-background-color: var(--mkt-surface);
+  --table-list-border-color:         var(--mkt-border);
+
+  --button-default-color:                  var(--mkt-text);
+  --button-default-background-color:       var(--mkt-surface);
+  --button-default-border-color:           var(--mkt-border);
+  --button-default-color-focus:            var(--mkt-text);
+  --button-default-background-color-focus: var(--mkt-surface-muted);
+  --button-default-border-color-focus:     var(--mkt-border-strong);
+  --button-primary-color:                  var(--mkt-primary-text);
+  --button-primary-background-color:       var(--mkt-primary);
+  --button-primary-border-color:           var(--mkt-primary);
+  --button-primary-color-focus:            var(--mkt-primary-text);
+  --button-primary-background-color-focus: var(--mkt-primary-hover);
+  --button-primary-border-color-focus:     var(--mkt-primary-hover);
+  --button-danger-color:                   var(--mkt-primary-text);
+  --button-danger-background-color:        var(--mkt-danger);
+  --button-danger-border-color:            var(--mkt-danger);
+
+  --tooltip-background-color:    var(--mkt-surface);
+  --tooltip-border-color:        var(--mkt-border);
+  --tooltip-shadow-color:        rgba(15, 23, 42, 0.15);
+
+  --form-help-color:             var(--mkt-text-muted);
+  --form-error-color:            var(--mkt-danger);
+
+  --comment-title-border-color:  var(--mkt-border);
+  --comment-nth-background-color: var(--mkt-surface-muted);
+
+  --alert-background-color-info:  var(--mkt-primary-soft);
+  --alert-color-info:             var(--mkt-primary);
+  --alert-border-color-info:      #bfdbfe;
+  --alert-background-color-warning: var(--mkt-warning-soft);
+  --alert-color-warning:          #92400e;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--mkt-bg);
+  color: var(--mkt-text);
+  font-family: var(--mkt-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+  margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--mkt-font);
+  font-weight: 600;
+  color: var(--mkt-text);
+  line-height: 1.3;
+  margin-top: 0;
+}
+
+p {
+  color: var(--mkt-text);
+  margin-bottom: 0.75rem;
+}
+
+a {
+  color: var(--mkt-primary);
+  text-decoration: none;
+  transition: color var(--mkt-transition);
+}
+
+a:hover {
+  color: var(--mkt-primary-hover);
+}
+
+code, pre {
+  font-family: var(--mkt-font-mono);
+  font-size: 0.875em;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--mkt-border);
+  margin: 1.25rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Layout
+   -------------------------------------------------------------------------- */
+body > section.page,
+#main {
+  background: var(--mkt-bg);
+  min-height: 100vh;
+}
+
+/* Task detail layout: sidebar + content */
+.sidebar-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.sidebar-content {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0 0.5rem 1.5rem; /* left spacing for desktop (row) layout */
+}
+
+.page-header {
+  padding: 1rem 1.5rem 0.75rem;
+  background: var(--mkt-surface);
+  margin-bottom: 0;
+}
+
+.page-header h1,
+.page-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--mkt-text);
+}
+
+/* Action links inside page-header — pill style matching views-switcher */
+.page-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.page-header ul li {
+  margin: 0;
+}
+
+.page-header ul li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--mkt-radius-md);
+  background: var(--mkt-surface-muted);
+  border: 1px solid var(--mkt-border);
+  color: var(--mkt-text-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--mkt-transition), color var(--mkt-transition), border-color var(--mkt-transition);
+}
+
+.page-header ul li a:hover {
+  background: var(--mkt-primary-soft);
+  color: var(--mkt-primary);
+  border-color: var(--mkt-primary-soft);
+}
+
+.page-header ul li.active > a,
+.page-header ul li.current > a {
+  background: var(--mkt-primary-soft);
+  color: var(--mkt-primary);
+  border-color: var(--mkt-primary-soft);
+  font-weight: 600;
+}
+
+.container {
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   4. Navigation / Header
+   -------------------------------------------------------------------------- */
+/* Kanboard uses <header> HTML element (no #id) */
+header {
+  background: var(--mkt-surface);
+  border-bottom: 1px solid var(--mkt-border);
+  box-shadow: var(--mkt-shadow-sm);
+  padding: 0 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 54px;
+  align-items: center; /* header is flex (Kanboard native) — vertically center children */
+}
+
+/* Tooltip must always render above sticky header (z-index: 100) and modals */
+#tooltip-container {
+  z-index: 9999 !important;
+}
+
+header a {
+  color: var(--mkt-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+header a:hover {
+  color: var(--mkt-text);
+}
+
+/* Logo / brand — Kanboard uses <h1> in <header> containing "KB ProjectName" */
+header h1 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+header h1 a:first-child {
+  font-weight: 800;
+  color: var(--mkt-primary);
+  margin-right: 0.4rem;
+}
+
+/* Project header: .project-header wraps dropdown + views + filter */
+.project-header {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  padding: 0 0.75rem;
+  border-bottom: 1px solid var(--mkt-border);
+  background: var(--mkt-surface);
+}
+
+.project-header .dropdown-component {
+  padding: 0.5rem 0.25rem;
+}
+
+.project-header .views-switcher-component ul.views {
+  padding: 0;
+}
+
+.project-header .filter-box-component {
+  margin-left: auto;
+  padding: 0.35rem 0;
+}
+
+/* Project nav: ul.views */
+ul.views {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
+ul.views li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--mkt-radius-md);
+  color: var(--mkt-text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background var(--mkt-transition), color var(--mkt-transition);
+}
+
+ul.views li a:hover {
+  background: var(--mkt-surface-muted);
+  color: var(--mkt-text);
+}
+
+ul.views li[class*="active"] a,
+ul.views li.current a {
+  background: var(--mkt-primary-soft);
+  color: var(--mkt-primary);
+  font-weight: 600;
+}
+
+/* Nav links */
+.navbar,
+.header-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar > li > a,
+.header-menu > li > a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--mkt-radius-md);
+  color: var(--mkt-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background var(--mkt-transition), color var(--mkt-transition);
+}
+
+.navbar > li > a:hover,
+.header-menu > li > a:hover {
+  background: var(--mkt-surface-muted);
+  color: var(--mkt-text);
+}
+
+/* Dropdown panel
+   IMPORTANT: Kanboard uses <a class="dropdown-menu"> as the TRIGGER link,
+   and <ul> (plain) as the dropdown PANEL inside <span class="dropdown">.
+   Do NOT style a.dropdown-menu as a panel. */
+.dropdown > ul {
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-lg);
+  box-shadow: var(--mkt-shadow-lg);
+  padding: 0.375rem;
+  min-width: 180px;
+  margin-top: 4px;
+}
+
+.dropdown > ul li a {
+  display: block;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--mkt-radius-md);
+  color: var(--mkt-text);
+  font-size: 0.875rem;
+  font-weight: 400;
+  transition: background var(--mkt-transition), color var(--mkt-transition);
+}
+
+.dropdown > ul li a:hover {
+  background: var(--mkt-surface-muted);
+  color: var(--mkt-primary);
+}
+
+/* Dropdown trigger link (Kanboard: <a class="dropdown-menu">) */
+a.dropdown-menu {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.dropdown-menu:hover {
+  color: var(--mkt-text);
+}
+
+/* --------------------------------------------------------------------------
+   5. Sidebar — task detail page
+   Kanboard: <div class="sidebar sidebar-icons"> inside .sidebar-container
+   -------------------------------------------------------------------------- */
+.sidebar,
+.sidebar.sidebar-icons {
+  background: var(--mkt-surface);
+  border-right: 1px solid var(--mkt-border);
+  padding: 1rem 0;
+  width: 200px;
+  min-width: 180px;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  align-self: stretch;
+}
+
+.sidebar-title {
+  padding: 0.25rem 1rem 0.1rem;
+  margin-top: 0.5rem;
+}
+
+.sidebar-title h2 {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--mkt-text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 0;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+}
+
+.sidebar ul li {
+  margin: 1px 0;
+}
+
+.sidebar ul li a {
+  display: flex;
+  align-items: flex-start; /* icon aligns to top when text wraps */
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--mkt-radius-md);
+  color: var(--mkt-text-muted);
+  font-weight: 500;
+  line-height: 1.35; /* tighter line-height so wrapped labels stay compact */
+  transition: background var(--mkt-transition), color var(--mkt-transition);
+}
+
+/* Exclude wiki links from the generic sidebar style — their layout is managed
+   by the wiki plugin (float: right on action buttons). */
+.wikisidebar ul li a {
+  display: inline;
+  padding: 0;
+  gap: 0;
+}
+
+.sidebar ul li a:hover {
+  background: var(--mkt-surface-muted);
+  color: var(--mkt-text);
+}
+
+.sidebar ul li[class*="active"] > a,
+.sidebar ul li.current > a {
+  background: var(--mkt-primary-soft);
+  color: var(--mkt-primary);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   6. Board (columns + swimlanes)
+   -------------------------------------------------------------------------- */
+/* Kanboard board is a <table id="board"> inside <div id="board-container"> */
+#board-container {
+  padding: 0.5rem 0 1.5rem;
+  overflow-x: auto;
+  width: 100%;
+}
+
+table#board {
+  width: 100%;
+  min-width: 640px;
+}
+
+/* Swimlane header */
+.swimlane-row td.swimlane-header-cell,
+tr.swimlane-row > td:first-child {
+  background: var(--mkt-surface-muted);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-md);
+  color: var(--mkt-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Colonne header — <th class="board-column-header"> — ne pas mettre display:flex sur un th */
+.board-column-header {
+  background: var(--mkt-surface-muted);
+  border-bottom: 2px solid var(--mkt-border);
+  color: var(--mkt-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.6rem 0.75rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Inner div inside expanded column header */
+.board-column-expanded-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Board column links: dropdown triggers (a.dropdown-menu) + action links */
+.board-column-header a,
+.board-column-header a.dropdown-menu {
+  color: var(--mkt-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.board-column-header a:hover,
+.board-column-header a.dropdown-menu:hover {
+  color: var(--mkt-text);
+}
+
+/* Task counter badge in column header */
+.board-column-header .task-count,
+.board-column-header .column-task-count {
+  background: var(--mkt-border);
+  color: var(--mkt-text-muted);
+  border-radius: 999px;
+  padding: 0 0.45em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 1.4em;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Column task area
+   IMPORTANT: Kanboard renders <td class="\n  board-column-N\n  "> with whitespace,
+   so [class^=] fails. Use [class*=] instead. */
+table#board td[class*="board-column-"] {
+  background: var(--mkt-surface-muted);
+  border: 1px solid var(--mkt-border);
+  vertical-align: top;
+  padding: 0.5rem;
+  min-width: 220px;
+  width: 230px;
+}
+
+.board-task-list {
+  min-height: 80px;
+}
+
+/* "Add task" link — + icon in column header */
+.board-column-header .task-create-link,
+.board-column-expanded-header a[href*="TaskCreationController"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: var(--mkt-radius-md);
+  color: var(--mkt-text-soft);
+  font-size: 0.85rem;
+  transition: background var(--mkt-transition), color var(--mkt-transition);
+}
+
+.board-column-header .task-create-link:hover,
+.board-column-expanded-header a[href*="TaskCreationController"]:hover {
+  background: var(--mkt-primary-soft);
+  color: var(--mkt-primary);
+}
+
+/* --------------------------------------------------------------------------
+   7. Cards (task-board)
+   -------------------------------------------------------------------------- */
+.task-board {
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-lg);
+  box-shadow: var(--mkt-shadow-sm);
+  padding: 0.6rem 0.65rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition:
+    box-shadow var(--mkt-transition),
+    transform var(--mkt-transition),
+    border-color var(--mkt-transition);
+}
+
+.task-board:hover {
+  box-shadow: var(--mkt-shadow-md);
+  border-color: var(--mkt-border-strong);
+  transform: translateY(-1px);
+}
+
+/* Card title */
+.task-board-title,
+.task-board .task-title {
+  color: var(--mkt-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.35rem;
+  word-break: break-word;
+}
+
+.task-board-title a,
+.task-board .task-title a {
+  color: var(--mkt-text);
+  font-weight: 600;
+}
+
+.task-board-title a:hover,
+.task-board .task-title a:hover {
+  color: var(--mkt-primary);
+}
+
+/* Card metadata (due date, assignee, etc.) */
+.task-board-footer,
+.task-board .task-footer,
+.task-board .task-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--mkt-text-soft);
+}
+
+/* Task priority color — left border accent */
+.task-board[class*="color-"] {
+  border-left-width: 3px;
+}
+
+/* Overdue dates */
+.task-board .date-overdue,
+.task-board.overdue {
+  color: var(--mkt-danger);
+}
+
+/* Categories / tags on the card */
+.task-board .task-tag,
+.task-board .tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.4em;
+  border-radius: var(--mkt-radius-sm);
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: var(--mkt-surface-muted);
+  color: var(--mkt-text-muted);
+  border: 1px solid var(--mkt-border);
+}
+
+/* Assigned avatar */
+.task-board .avatar,
+.task-board img.avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--mkt-border);
+  object-fit: cover;
+}
+
+/* Private task indicator */
+.task-board .task-private-icon {
+  color: var(--mkt-text-soft);
+  font-size: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Task detail
+   Kanboard: <section id="task-summary">
+             <div class="task-summary-container color-{id}">
+             <div class="task-summary-columns">
+             <div class="task-summary-column"> (x4)
+             <ul class="no-bullet">
+   -------------------------------------------------------------------------- */
+#task-summary {
+  padding: 1rem 1.25rem 0;
+}
+
+#task-summary > h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--mkt-text);
+  margin-bottom: 0.75rem;
+}
+
+.task-summary-container {
+  background: var(--mkt-surface) !important; /* Kanboard's .color-X rules are more specific */
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-lg);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--mkt-shadow-sm);
+  margin-bottom: 1rem;
+}
+
+/* Color accent: left border accent per task color */
+.task-summary-container[class*="color-"] {
+  border-left-width: 3px;
+}
+
+.task-summary-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.task-summary-column {
+  flex: 1;
+  min-width: 160px;
+}
+
+.task-summary-column ul.no-bullet,
+ul.no-bullet {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-summary-column ul.no-bullet li,
+ul.no-bullet li {
+  padding: 0.25rem 0;
+  font-size: 0.85rem;
+  color: var(--mkt-text);
+  border-bottom: 1px solid var(--mkt-border);
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.task-summary-column ul.no-bullet li:last-child,
+ul.no-bullet li:last-child {
+  border-bottom: none;
+}
+
+.task-summary-column ul.no-bullet li strong,
+ul.no-bullet li strong {
+  color: var(--mkt-text-muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  min-width: 90px;
+}
+
+/* Task tags */
+.task-tags ul {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.task-tag,
+.task-tags li {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15em 0.55em;
+  border-radius: var(--mkt-radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--mkt-surface-muted);
+  color: var(--mkt-text-muted);
+  border: 1px solid var(--mkt-border);
+}
+
+/* Section groups (description, comments, etc.) */
+#task-summary ~ * section,
+.sidebar-content section,
+.sidebar-content > [role="group"],
+.sidebar-content fieldset {
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-lg);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.sidebar-content section h2,
+.sidebar-content > [role="group"] h2,
+.sidebar-content fieldset legend {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--mkt-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+/* Accordions — Kanboard: <details class="accordion-section">
+                          <summary class="accordion-title">
+                          <div class="accordion-content">   */
+.accordion-section {
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-md);
+  margin: 0 0 0.4rem;
+  overflow: hidden;
+  background: var(--mkt-surface);
+}
+
+.accordion-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--mkt-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  background: transparent;
+  margin-top: 0 !important; /* override Kanboard's accordion.css { margin-top: 10px } */
+}
+
+.accordion-title:hover {
+  color: var(--mkt-text);
+}
+
+/* Hide native disclosure triangle */
+.accordion-title::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-title::marker {
+  content: '';
+}
+
+/* Rotating indicator — pure CSS triangle (the ▶ glyph is not reliably rendered cross-browser) */
+.accordion-title::before {
+  content: '';
+  display: block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent var(--mkt-primary);
+  transition: transform var(--mkt-transition);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+details[open] > .accordion-title::before {
+  transform: rotate(90deg);
+}
+
+details[open] > .accordion-title {
+  border-bottom: 1px solid var(--mkt-border);
+  color: var(--mkt-text);
+}
+
+.accordion-content {
+  padding: 0.65rem 0.75rem 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. Forms
+   -------------------------------------------------------------------------- */
+.form-group,
+.form-row {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--mkt-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+/* Generic inputs — :not() selector covers all current and future input types
+   (future Kanboard upgrades) without enumerating them.
+   Only non-text controls are excluded.
+   !important is used on key visual properties to override Kanboard's
+   specificity (0,2,1) rule:
+     input[type="text"]:not(.input-addon-field) { height:25px; width:300px }
+   .select-dropdown-input is excluded because its border is on the container,
+   not the input itself (otherwise causes a double border). */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="button"]):not([type="hidden"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="image"]):not(.select-dropdown-input),
+.input-addon-field,
+textarea,
+select {
+  height: auto !important;
+  padding: 0.45rem 0.65rem !important;
+  background: var(--mkt-surface) !important;
+  border: 1px solid var(--mkt-border) !important;
+  border-radius: var(--mkt-radius-md) !important;
+  color: var(--mkt-text) !important;
+  font-family: var(--mkt-font) !important;
+  font-size: 0.875rem !important;
+  line-height: normal !important;
+  vertical-align: middle;
+  box-shadow: var(--mkt-shadow-sm) !important;
+  transition:
+    border-color var(--mkt-transition),
+    box-shadow var(--mkt-transition);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Bootstrap 3 .form-control hardcoded: same treatment. */
+.form-control {
+  height: auto !important;
+  line-height: normal !important;
+  padding: 0.45rem 0.65rem !important;
+  font-family: var(--mkt-font) !important;
+  font-size: 0.875rem !important;
+  border-radius: var(--mkt-radius-md) !important;
+  border-color: var(--mkt-border) !important;
+  color: var(--mkt-text) !important;
+  background-color: var(--mkt-surface) !important;
+  box-shadow: var(--mkt-shadow-sm) !important;
+}
+
+/* line-height only on textarea — on <input> it shifts the placeholder */
+textarea {
+  line-height: 1.5;
+}
+
+/* Explicit height on selects to align text */
+select {
+  line-height: 1;
+}
+
+/* Full width only inside form groups */
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group input[type="time"],
+.form-group input[type="url"],
+.form-group textarea,
+.form-group select {
+  width: 100%;
+}
+
+/* Generic focus and hover states */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="button"]):not([type="hidden"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="image"]):not(.select-dropdown-input):focus,
+.input-addon-field:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--mkt-primary) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="button"]):not([type="hidden"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="image"]):not(.select-dropdown-input):hover,
+.input-addon-field:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--mkt-border-strong) !important;
+}
+
+/* Browser autofill — the yellow/blue autofill background cannot be removed
+   with background-color; only inset box-shadow works. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--mkt-surface) inset !important;
+  -webkit-text-fill-color: var(--mkt-text) !important;
+  caret-color: var(--mkt-text);
+}
+
+/* Kanboard select-dropdown-input — border is on the container, not the input.
+   Only typography is overridden here to avoid a double border. */
+.select-dropdown-input {
+  color: var(--mkt-text) !important;
+  font-family: var(--mkt-font) !important;
+  font-size: 0.875rem !important;
+  line-height: normal !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.select-dropdown-input-container {
+  border-color: var(--mkt-border) !important;
+  border-radius: var(--mkt-radius-md) !important;
+  background-color: var(--mkt-surface) !important;
+}
+
+.select-dropdown-input-container input.select-dropdown-input:focus {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.select-dropdown-menu-item {
+  color: var(--mkt-text) !important;
+  font-family: var(--mkt-font);
+  font-size: 0.875rem;
+}
+
+.select-dropdown-menu-item.active {
+  background: var(--mkt-primary) !important;
+  color: var(--mkt-primary-text) !important;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  padding-right: 2rem;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--mkt-primary);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Inline form (quick-add task bar) */
+.board-task-form {
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-lg);
+  box-shadow: var(--mkt-shadow-md);
+  padding: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. Tables
+   -------------------------------------------------------------------------- */
+.table,
+table.table,
+.listing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  background: var(--mkt-surface);
+  border-radius: var(--mkt-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--mkt-shadow-sm);
+  border: 1px solid var(--mkt-border);
+}
+
+.table th,
+table.table th,
+.listing-table th {
+  background: var(--mkt-surface-muted);
+  color: var(--mkt-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--mkt-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td,
+table.table td,
+.listing-table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--mkt-border);
+  color: var(--mkt-text);
+  vertical-align: middle;
+}
+
+.table tr:last-child td,
+table.table tr:last-child td,
+.listing-table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover,
+table.table tbody tr:hover,
+.listing-table tbody tr:hover {
+  background: var(--mkt-surface-hover);
+}
+
+/* --------------------------------------------------------------------------
+   11. Buttons
+   -------------------------------------------------------------------------- */
+/* Minimal reset for all native buttons */
+button {
+  font-family: var(--mkt-font);
+  cursor: pointer;
+}
+
+/* Full modern styling only for .btn and submit inputs */
+.btn,
+input[type="submit"],
+input[type="button"],
+input[type="reset"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--mkt-radius-md);
+  font-family: var(--mkt-font);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  border: 1px solid transparent;
+  width: auto;
+  transition:
+    background var(--mkt-transition),
+    color var(--mkt-transition),
+    border-color var(--mkt-transition),
+    box-shadow var(--mkt-transition),
+    transform var(--mkt-transition);
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn:active,
+input[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+/* Default button */
+.btn,
+.btn-default {
+  background: var(--mkt-surface);
+  color: var(--mkt-text);
+  border-color: var(--mkt-border);
+  box-shadow: var(--mkt-shadow-sm);
+}
+
+.btn:hover,
+.btn-default:hover {
+  background: var(--mkt-surface-muted);
+  border-color: var(--mkt-border-strong);
+  color: var(--mkt-text);
+}
+
+/* Primary button */
+.btn-primary,
+input[type="submit"] {
+  background: var(--mkt-primary);
+  color: var(--mkt-primary-text);
+  border-color: var(--mkt-primary);
+}
+
+.btn-primary:hover,
+input[type="submit"]:hover {
+  background: var(--mkt-primary-hover);
+  border-color: var(--mkt-primary-hover);
+  color: var(--mkt-primary-text);
+}
+
+/* Danger button */
+.btn-danger,
+.btn-red {
+  background: var(--mkt-danger);
+  color: #ffffff;
+  border-color: var(--mkt-danger);
+}
+
+.btn-danger:hover,
+.btn-red:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+/* Success button */
+.btn-success,
+.btn-green {
+  background: var(--mkt-success);
+  color: #ffffff;
+  border-color: var(--mkt-success);
+}
+
+.btn-success:hover,
+.btn-green:hover {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+/* Ghost / link button */
+.btn-link {
+  background: transparent;
+  border-color: transparent;
+  color: var(--mkt-primary);
+  box-shadow: none;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.btn-link:hover {
+  background: var(--mkt-primary-soft);
+  color: var(--mkt-primary-hover);
+}
+
+/* --------------------------------------------------------------------------
+   12. Alerts & badges
+   -------------------------------------------------------------------------- */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--mkt-radius-lg);
+  border: 1px solid;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.alert-success,
+.alert-info {
+  background: var(--mkt-success-soft);
+  border-color: #86efac;
+  color: #14532d;
+}
+
+.alert-warning {
+  background: var(--mkt-warning-soft);
+  border-color: #fcd34d;
+  color: #78350f;
+}
+
+.alert-danger,
+.alert-error {
+  background: var(--mkt-danger-soft);
+  border-color: #fca5a5;
+  color: #7f1d1d;
+}
+
+/* Badges */
+.badge,
+.label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.5em;
+  height: 1.4em;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: var(--mkt-surface-muted);
+  color: var(--mkt-text-muted);
+  border: 1px solid var(--mkt-border);
+}
+
+.badge-primary,
+.label-primary {
+  background: var(--mkt-primary-soft);
+  color: var(--mkt-primary);
+  border-color: #bfdbfe;
+}
+
+.badge-danger,
+.label-danger {
+  background: var(--mkt-danger-soft);
+  color: var(--mkt-danger);
+  border-color: #fca5a5;
+}
+
+.badge-success,
+.label-success {
+  background: var(--mkt-success-soft);
+  color: var(--mkt-success);
+  border-color: #86efac;
+}
+
+.badge-warning,
+.label-warning {
+  background: var(--mkt-warning-soft);
+  color: var(--mkt-warning);
+  border-color: #fcd34d;
+}
+
+/* --------------------------------------------------------------------------
+   13. Pagination
+   -------------------------------------------------------------------------- */
+.pagination,
+.paginator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 1.25rem 0;
+  padding: 0;
+}
+
+.pagination li a,
+.pagination li span,
+.paginator a,
+.paginator span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: var(--mkt-radius-md);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid var(--mkt-border);
+  background: var(--mkt-surface);
+  color: var(--mkt-text-muted);
+  transition: background var(--mkt-transition), color var(--mkt-transition), border-color var(--mkt-transition);
+}
+
+.pagination li.active a,
+.pagination li.active span,
+.paginator .active {
+  background: var(--mkt-primary);
+  color: #ffffff;
+  border-color: var(--mkt-primary);
+}
+
+.pagination li a:hover,
+.paginator a:hover {
+  background: var(--mkt-surface-muted);
+  border-color: var(--mkt-border-strong);
+  color: var(--mkt-text);
+}
+
+/* --------------------------------------------------------------------------
+   14. Modals
+   Kanboard custom modal: #modal-overlay > #modal-box > #modal-header + #modal-content
+   (not Bootstrap classes — these are IDs injected by Kanboard's modal.js)
+   -------------------------------------------------------------------------- */
+
+/* Backdrop overlay */
+#modal-overlay {
+  background: rgba(15, 23, 42, 0.65) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Dialog box */
+#modal-box {
+  border-radius: var(--mkt-radius-xl) !important;
+  box-shadow: var(--mkt-shadow-lg) !important;
+  background: var(--mkt-surface) !important;
+  border: 1px solid var(--mkt-border);
+}
+
+/* Header bar (contains only the × close button — no title) */
+#modal-header {
+  padding: 0.3rem 0.4rem 0;
+  text-align: right;
+  line-height: 1;
+  border-bottom: none;
+}
+
+/* Close × button */
+#modal-close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--mkt-radius-md);
+  color: var(--mkt-text-muted);
+  font-size: 1rem;
+  transition: background var(--mkt-transition), color var(--mkt-transition);
+}
+
+#modal-close-button:hover {
+  background: var(--mkt-surface-muted);
+  color: var(--mkt-text);
+}
+
+/* AJAX-loaded content area */
+#modal-content {
+  padding: 0 1.25rem 1.5rem;
+}
+
+/* .page-header inside the modal: remove top whitespace.
+   The backdrop is minimal; the page-header acts as the real modal title. */
+#modal-content .page-header {
+  padding: 0.4rem 0 0.65rem !important;
+  background: transparent !important;
+}
+
+#modal-content .page-header h1,
+#modal-content .page-header h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--mkt-text);
+  margin: 0;
+}
+
+/* Modal title (h2 in the loaded fragment) */
+#modal-content h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mkt-text);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--mkt-border);
+}
+
+/* Full-width inputs inside the modal */
+#modal-content .form-group input[type="text"],
+#modal-content .form-group input[type="password"],
+#modal-content .form-group input[type="email"],
+#modal-content .form-group input[type="number"],
+#modal-content .form-group input[type="date"],
+#modal-content .form-group input[type="time"],
+#modal-content .form-group textarea,
+#modal-content .form-group select {
+  width: 100%;
+}
+
+/* Action bar (Save / Cancel) */
+#modal-content .form-actions {
+  padding-top: 1rem;
+  border-top: 1px solid var(--mkt-border);
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Bootstrap modal backdrop (fallback) */
+.modal-backdrop {
+  background: rgba(15, 23, 42, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   15. Login
+   Kanboard: <div class="form-login"> with .btn-blue for the submit button
+   -------------------------------------------------------------------------- */
+.form-login {
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-xl);
+  box-shadow: var(--mkt-shadow-md);
+  padding: 2rem;
+  max-width: 380px;
+  margin: 6vh auto 0;
+}
+
+.form-login .alert {
+  margin-bottom: 1rem;
+}
+
+/* Kanboard login uses <button class="btn btn-blue"> */
+.btn-blue {
+  background: var(--mkt-primary);
+  color: #ffffff;
+  border-color: var(--mkt-primary);
+}
+
+.btn-blue:hover {
+  background: var(--mkt-primary-hover);
+  border-color: var(--mkt-primary-hover);
+  color: #ffffff;
+}
+
+.reset-password {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+/* --------------------------------------------------------------------------
+   16. Dashboard & Project list
+   Kanboard: .table-list, .table-list-row, .table-border-left
+   -------------------------------------------------------------------------- */
+.table-list {
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--mkt-shadow-sm);
+  margin-bottom: 1.25rem;
+}
+
+.table-list-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* allows wiki rows (h1 + details) to stack */
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--mkt-border);
+  transition: background var(--mkt-transition);
+}
+
+.table-list-row:last-child {
+  border-bottom: none;
+}
+
+.table-list-row:hover {
+  background: var(--mkt-surface-muted);
+}
+
+/* Align checkbox / dropdown / title on the same vertical axis.
+   The first child div of .table-list-row contains these three elements. */
+.table-list-row > div:first-child {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+/* Wiki index: <h1> used inside .table-list-row by the wiki plugin.
+   - Hides the redundant "KB" logo
+   - Reduces title size
+   - Forces line break so .table-list-details renders below */
+.table-list-row h1 {
+  flex: 1 1 100%;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.table-list-row h1 .logo {
+  display: none;
+}
+
+.table-list-row h1 .title a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.table-list-row h1 .title a:hover {
+  color: var(--mkt-primary);
+}
+
+/* Control bar above the list: count + select on the left,
+   header-menu (Sort / Show subtasks) pushed to the right */
+.table-list-header {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.table-list-header-count,
+.list-item-links {
+  float: none !important;
+}
+
+.table-list-header .table-list-header-count {
+  margin-left: 10px;
+}
+
+.table-list-header .table-list-header-menu {
+  padding-left: 10px;
+}
+
+.table-list-header-menu {
+  margin-left: auto;
+  float: none !important;
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.table-border-left {
+  border-left: 3px solid var(--mkt-primary-soft);
+}
+
+/* Project overview — column stats (task counts per board column)
+   Wrapper: div.project-overview-columns (flex row)
+   Items:   div.project-overview-column */
+.project-overview-columns {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-overview-column {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-md);
+  padding: 0.85rem 1rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--mkt-text-muted);
+}
+
+.project-overview-column strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--mkt-text);
+  line-height: 1.2;
+  margin-bottom: 0.15rem;
+}
+
+/* Dashboard project cards */
+.dashboard-project-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--mkt-text);
+}
+
+.dashboard-column-stats {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--mkt-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   17. Wiki plugin (funktechno/kanboard-plugin-wiki)
+   Structure: section.sidebar-container.wikicontent
+              > div.sidebar.wikisidebar  (arbre de navigation)
+              > div.sidebar-content
+                  > div.page-header > h2  (titre de la page)
+                  > div.wikicontent > article.markdown
+   NOTE: the box-model layout (width, flex, global padding) is left untouched
+         to avoid breaking the existing layout. Only colors, typography,
+         and interactive elements are styled.
+   -------------------------------------------------------------------------- */
+
+/* Wiki tree sidebar navigation.
+   Width is managed by the plugin (min-width: 384px on wikicontent side,
+   reduced automatically when a page is selected). Only colors, typography
+   and shadows are overridden here. */
+.wikisidebar {
+  background: var(--mkt-surface);
+  border-right: 1px solid var(--mkt-border);
+  font-size: 0.85rem;
+}
+
+/* Direct navigation links in the wikisidebar
+   (e.g. "Wiki overview", "New wiki line") */
+.wikisidebar > a {
+  color: var(--mkt-text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--mkt-transition);
+}
+
+.wikisidebar > a:hover {
+  color: var(--mkt-text);
+}
+
+/* Remove <br> elements used as spacers by the wiki plugin */
+.wikisidebar > br {
+  display: none;
+}
+
+/* "Wiki Content" heading in the sidebar */
+.wikisidebar .page-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--mkt-border);
+  padding: 0 0 0.5rem !important;
+  margin-bottom: 0.75rem;
+}
+
+.wikisidebar .page-header h2 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--mkt-text-muted);
+  margin: 0;
+}
+
+/* Wiki tree: only list-style is removed, layout is untouched */
+#wikitree,
+#wikitree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Wiki tree links — only color and shadow are overridden.
+   Do NOT change display (inline by default) or the box-model, as it would
+   break the float: right on Edit/Remove buttons inside li.wikipage. */
+#wikitree a.wikilink {
+  color: var(--mkt-text-muted);
+  font-weight: 500;
+  font-size: 0.83rem;
+  transition: background var(--mkt-transition), color var(--mkt-transition);
+  padding: 5px;
+}
+
+#wikitree a.wikilink:hover {
+  background: var(--mkt-surface-muted);
+  color: var(--mkt-text);
+  border-radius: var(--mkt-radius-sm);
+}
+
+/* Remove the plugin's inset grey shadow and replace with a soft blue background */
+#wikitree a.wikilink.active {
+  background: var(--mkt-primary-soft);
+  color: var(--mkt-primary);
+  font-weight: 600;
+  box-shadow: none;
+  border-radius: var(--mkt-radius-sm);
+}
+
+/* h2 that follows another element in .sidebar-content
+   (e.g. wiki "Content" heading after panels, or "Columns" after a list).
+   Adjacent sibling pattern keeps the FIRST h2 at margin-top: 0
+   (the container's own padding is sufficient). */
+.sidebar-content > * + h2 {
+  margin-top: 1.25rem;
+}
+
+/* Tree action buttons (expand/collapse, etc.) */
+button.actionBigger,
+button.branch,
+button.gotoSelected,
+button.expandAll,
+button.collapseAll {
+  background: transparent;
+  border: none;
+  padding: 0.2rem;
+  color: var(--mkt-text-soft);
+  font-size: 0.8rem;
+  cursor: pointer;
+  border-radius: var(--mkt-radius-sm);
+  transition: color var(--mkt-transition), background var(--mkt-transition);
+}
+
+button.actionBigger:hover,
+button.branch:hover {
+  color: var(--mkt-text-muted);
+  background: var(--mkt-surface-muted);
+}
+
+/* Separator between action buttons */
+button.separator {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 0.25rem;
+  color: transparent;
+  cursor: default;
+}
+
+/* Wiki template uses <div class="sidebar"> for the Subpages panel wrapper,
+   which conflicts with our task-sidebar .sidebar rules (width, border-right…).
+   Reset those properties here to keep the wiki context clean. */
+.wikicontent .sidebar-content > div.sidebar {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  border-right: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  align-self: auto !important;
+  flex-shrink: unset !important;
+  /* Gap between Details panel (stacked above) and Subpages panel */
+  margin-top: 0.75rem;
+}
+
+/* Details / Subpages panels.
+   Structure: ul.panel > details > summary (header) + li (rows).
+   The green color comes from Kanboard/Bootstrap applied to .panel.
+   We target summary directly to fix the header. */
+ul.panel {
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border) !important;
+  border-radius: var(--mkt-radius-md) !important;
+  box-shadow: var(--mkt-shadow-sm) !important;
+  overflow: hidden;
+  font-size: 0.83rem;
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+ul.panel > details > summary {
+  display: block;
+  list-style: none;
+  background: var(--mkt-surface-muted) !important;
+  border-bottom: 1px solid var(--mkt-border);
+  padding: 0.4rem 0.65rem !important;
+  cursor: pointer;
+  color: var(--mkt-text-muted) !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+ul.panel > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+ul.panel > details > summary::marker {
+  content: '';
+}
+
+ul.panel > details > summary h4 {
+  display: inline !important;
+  font-size: inherit;
+  font-weight: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+ul.panel li {
+  list-style: none;
+  color: var(--mkt-text);
+  border-bottom: 1px solid var(--mkt-border);
+  padding: 0.2rem 0.65rem;
+}
+
+ul.panel li:last-child {
+  border-bottom: none;
+}
+
+/* Gap between sibling panels (Details / Subpages — stacked vertically in wiki) */
+ul.panel + ul.panel {
+  margin-top: 0.75rem !important;
+  margin-left: 0 !important;
+}
+
+/* Space between wiki action buttons (Edit, Remove…) and the detail panels.
+   In the plugin's DOM, the Details ul.panel is wrapped in an unnamed div
+   (direct child of .sidebar-content, immediately after .page-header).
+   We keep the ul.panel rule for future-proofing and add the div wrapper rule. */
+.wikicontent .sidebar-content > ul.panel {
+  margin-top: 0.75rem !important;
+}
+
+.wikicontent .sidebar-content > .page-header + div {
+  margin-top: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   page-header modernization in the wiki content area
+   (title + action links: Edit / Remove / View revisions)
+   -------------------------------------------------------------------------- */
+.wikicontent .sidebar-content > .page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.85rem 1.25rem 0.75rem;
+}
+
+.wikicontent .sidebar-content > .page-header h2 {
+  flex: 0 0 100%;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--mkt-text);
+  margin: 0 0 0.4rem;
+}
+
+.wikicontent .sidebar-content > .page-header > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--mkt-text-muted);
+  padding: 0.22rem 0.65rem;
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-md);
+  background: var(--mkt-surface);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--mkt-transition), color var(--mkt-transition), border-color var(--mkt-transition);
+}
+
+.wikicontent .sidebar-content > .page-header > a:hover {
+  background: var(--mkt-surface-muted);
+  border-color: var(--mkt-border-strong);
+  color: var(--mkt-text);
+}
+
+.wikicontent .sidebar-content > .page-header > button.separator {
+  display: none;
+}
+
+/* Visual card for the wiki markdown content area.
+   Scoped to the inner div.wikicontent to avoid affecting
+   article.markdown in task descriptions or comments. */
+.sidebar-content > div.wikicontent article.markdown {
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-md);
+  padding: 1.25rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+ul.panel li.alert,
+ul.panel li[class*="alert"] {
+  padding: 0.4rem 0.65rem;
+  background: var(--mkt-surface-muted) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--mkt-border) !important;
+  color: var(--mkt-text-muted) !important;
+  border-radius: 0;
+}
+
+/* h4 inside Details/Subpages panels — scoped to avoid leaking */
+.wikicontent h4,
+ul.panel h4 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--mkt-text-muted);
+  margin: 0 0 0.5rem;
+}
+
+/* Scoped Bootstrap reset — neutralizes Bootstrap 3 components that surface
+   in the wiki (.btn-default, .well, .panel-*, input-groups, etc.).
+   Scoped to section.wikicontent to avoid any side-effects on the rest of the app. */
+section.wikicontent {
+  font-family: var(--mkt-font);
+}
+
+section.wikicontent .btn-default,
+section.wikicontent .btn-xs,
+section.wikicontent .btn-sm {
+  background: var(--mkt-surface);
+  border: 1px solid var(--mkt-border);
+  color: var(--mkt-text);
+  border-radius: var(--mkt-radius-md);
+  font-size: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+section.wikicontent .btn-default:hover,
+section.wikicontent .btn-xs:hover,
+section.wikicontent .btn-sm:hover {
+  background: var(--mkt-surface-muted);
+  border-color: var(--mkt-border-strong);
+  color: var(--mkt-text);
+}
+
+section.wikicontent .btn-primary {
+  background: var(--mkt-primary);
+  border-color: var(--mkt-primary);
+  color: var(--mkt-primary-text);
+  border-radius: var(--mkt-radius-md);
+  font-size: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+section.wikicontent .well {
+  background: var(--mkt-surface-muted);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-md);
+  box-shadow: none;
+  padding: 0.75rem;
+}
+
+section.wikicontent .panel {
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-md);
+  background: var(--mkt-surface);
+  box-shadow: none;
+}
+
+section.wikicontent .panel-heading {
+  background: var(--mkt-surface-muted);
+  border-bottom: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-md) var(--mkt-radius-md) 0 0;
+  padding: 0.45rem 0.75rem;
+  color: var(--mkt-text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+section.wikicontent .panel-body {
+  padding: 0.75rem;
+}
+
+section.wikicontent .input-group-addon {
+  background: var(--mkt-surface-muted);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-md);
+  color: var(--mkt-text-muted);
+  font-size: 0.875rem;
+  padding: 0.45rem 0.65rem;
+}
+
+section.wikicontent .label {
+  border-radius: var(--mkt-radius-sm);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2em 0.5em;
+}
+
+/* Markdown content */
+article.markdown {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--mkt-text);
+}
+
+article.markdown h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--mkt-border);
+}
+
+article.markdown > h1:first-child,
+article.markdown > h2:first-child,
+article.markdown > h3:first-child {
+  margin-top: 0;
+}
+
+article.markdown h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 1rem 0 0.4rem;
+}
+
+article.markdown h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0.75rem 0 0.35rem;
+}
+
+article.markdown p {
+  margin-bottom: 0.75rem;
+}
+
+article.markdown ul,
+article.markdown ol {
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+article.markdown li {
+  margin-bottom: 0.2rem;
+}
+
+article.markdown code {
+  background: var(--mkt-surface-muted);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-sm);
+  padding: 0.1em 0.4em;
+  font-size: 0.85em;
+  color: var(--mkt-primary);
+}
+
+article.markdown pre {
+  background: var(--mkt-surface-muted);
+  border: 1px solid var(--mkt-border);
+  border-radius: var(--mkt-radius-lg);
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+article.markdown pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--mkt-text);
+}
+
+article.markdown blockquote {
+  border-left: 3px solid var(--mkt-primary-soft);
+  margin: 0.75rem 0;
+  padding: 0.5rem 1rem;
+  background: var(--mkt-surface-muted);
+  border-radius: 0 var(--mkt-radius-md) var(--mkt-radius-md) 0;
+  color: var(--mkt-text-muted);
+}
+
+article.markdown img {
+  max-width: 100%;
+  border-radius: var(--mkt-radius-md);
+  border: 1px solid var(--mkt-border);
+}
+
+article.markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+article.markdown table th,
+article.markdown table td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--mkt-border);
+  text-align: left;
+}
+
+article.markdown table th {
+  background: var(--mkt-surface-muted);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mkt-text-muted);
+}
+
+article.markdown hr {
+  border: none;
+  border-top: 1px solid var(--mkt-border);
+  margin: 1.5rem 0;
+}
+
+/* --------------------------------------------------------------------------
+   18. Image slideshow
+   Structure : div.image-slideshow-overlay (fixed, full-screen, injecté par JS)
+               > .slideshow-close-icon .slideshow-download-icon
+               > .slideshow-previous-icon .slideshow-next-icon
+               > figure > img + figcaption
+   The dark background is preserved (lightbox intent) but the presentation
+   is modernized: centered image, clean icons, styled caption.
+   -------------------------------------------------------------------------- */
+
+.image-slideshow-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 200; /* above the modal (z-index: 100) */
+}
+
+.image-slideshow-overlay figure {
+  max-width: calc(100vw - 140px);
+  max-height: calc(100vh - 80px);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.image-slideshow-overlay img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 120px);
+  border-radius: var(--mkt-radius-lg);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+  object-fit: contain;
+  margin: 0; /* reset Kanboard's .image-slideshow-overlay img { margin: auto } */
+}
+
+.image-slideshow-overlay figcaption {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.85rem;
+  font-family: var(--mkt-font);
+  text-align: center;
+  /* override original position:absolute */
+  position: static !important;
+  bottom: auto !important;
+  right: auto !important;
+}
+
+/* Navigation icons — slightly opaque background for readability */
+.slideshow-icon {
+  color: rgba(255, 255, 255, 0.85);
+  position: absolute;
+  font-size: 1.6rem;
+  opacity: 1;
+  cursor: pointer;
+  line-height: 1;
+  transition: color var(--mkt-transition), opacity var(--mkt-transition), background var(--mkt-transition);
+  border-radius: 50%;
+  padding: 0.35rem;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.slideshow-icon:hover {
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 1;
+}
+
+.slideshow-previous-icon {
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.75rem;
+}
+
+.slideshow-next-icon {
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.75rem;
+}
+
+.slideshow-close-icon {
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.25rem;
+}
+
+.slideshow-download-icon {
+  bottom: 1rem;
+  left: 1rem;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   19. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  /* Header: single row — title on the left, icons on the right.
+     Kanboard's native @media (max-width: 480px) sets order:3 on
+     .title-container and order:1 on .menus-container, reversing them.
+     We override with !important. */
+  header {
+    padding: 0 0.75rem;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+  }
+
+  header .title-container {
+    order: 1 !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden;
+  }
+
+  header .board-selector-container {
+    display: none !important;
+  }
+
+  header .menus-container {
+    order: 2 !important;
+    margin-bottom: 0 !important;
+    min-width: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Project nav tabs — allow horizontal scroll instead of overflow clipping */
+  .project-header {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  /* Stack sidebar + main content vertically */
+  .sidebar-container {
+    flex-direction: column;
+    align-items: stretch !important; /* sidebar-content must span full width */
+  }
+
+  .sidebar,
+  .sidebar.sidebar-icons {
+    width: 100% !important;
+    min-width: unset !important;
+    max-width: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--mkt-border);
+    align-self: auto !important;
+  }
+
+  /* Wiki sidebar: full width when stacked */
+  .wikisidebar {
+    max-width: none !important;
+    min-width: unset !important;
+  }
+
+  #board-container {
+    padding: 0.75rem 0.25rem;
+  }
+
+  table#board td[class^="board-column-"],
+  table#board td[class*=" board-column-"] {
+    min-width: 180px;
+    width: 200px;
+  }
+
+  .task-board {
+    padding: 0.5rem;
+  }
+
+  .task-summary-container,
+  .task-show-details {
+    padding: 1rem;
+    border-radius: var(--mkt-radius-lg);
+  }
+
+  .page-header {
+    padding: 0.75rem 1rem;
+  }
+
+  /* sidebar-content: remove left padding on mobile (stacked column) */
+  .sidebar-content {
+    padding-left: 0;
+  }
+
+  /* page-header ul: stack vertically on mobile */
+  .page-header ul {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* table-list-header: 2 rows on small screens
+     Row 1: count + selection  |  Row 2: menu (sort, subtasks) */
+  .table-list-header {
+    flex-wrap: wrap !important;
+    gap: 0.15rem 0.5rem;
+  }
+
+  .table-list-header-menu {
+    flex: 1 1 100% !important;
+    margin-left: 0 !important;
+    border-top: 1px solid var(--mkt-border);
+    padding-top: 0.3rem;
+    flex-wrap: nowrap !important;
+    gap: 1rem;
+  }
+
+  /* Task list: title / details / icons stacked vertically */
+  .table-list-row {
+    flex-wrap: wrap;
+    gap: 0.15rem 0;
+  }
+
+  .table-list-row > div:first-child {
+    flex: 1 1 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .table-list-details {
+    flex: 1 1 100%;
+    min-width: 0;
+    font-size: 0.78rem;
+    padding-left: 1.7rem; /* align with task title */
+  }
+
+  .task-list-icons {
+    flex: 1 1 100%;
+    padding-left: 1.7rem;
+  }
+
+  /* Project overview stats columns: 2×2 grid */
+  .project-overview-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .project-overview-column {
+    flex: unset;
+    min-width: 0;
+    max-width: none;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 480px) {
+  #login-form,
+  .login-container,
+  .auth-form {
+    margin: 1rem;
+    padding: 1.25rem;
+    max-width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   20. Dark mode — disabled for now, light theme only.
+       Re-enable here when dark mode work begins.
+   -------------------------------------------------------------------------- */
+/* @media (prefers-color-scheme: dark) { ... } */
+
+/* --------------------------------------------------------------------------
+   Subtle scrollbars (WebKit)
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mkt-border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mkt-text-soft);
+}
+
+/* --------------------------------------------------------------------------
+   99. Misc overrides
+   -------------------------------------------------------------------------- */
+.activity-event {
+    margin-bottom: 5px;
+    padding: 0;
+}
+
+.accordion-content {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.filter-box {
+    min-width: 200px;
+}

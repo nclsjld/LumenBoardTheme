@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Dev tooling
+.playwright-mcp/
+node_modules/
+
+# Internal docs (not for public release)
+PRD.md
+TESTING_CHECKLIST.md
+STATUS.md
