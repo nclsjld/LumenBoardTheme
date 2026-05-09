@@ -2,6 +2,8 @@
 
 A clean, _modern_ (at least, for now) light theme for [Kanboard](https://kanboard.org/). Refreshes the UI with a crisp slate palette, smooth cards, and consistent spacing — without touching Kanboard's core files.
 
+![Collage to present mobile and desktop version](docs/0_main-image.webp)
+
 ## Features
 
 - **Slate design system** — cohesive palette based on Tailwind CSS slate/blue tokens
@@ -25,7 +27,6 @@ A clean, _modern_ (at least, for now) light theme for [Kanboard](https://kanboar
 2. Reload Kanboard.
 
 For further questions, see official documentation : https://docs.kanboard.org/v1/admin/plugins/
-
 
 ## Project structure
 
