@@ -1,8 +1,20 @@
 # LumenBoardTheme
+## A desktop and mobile Kanboard theme
 
 A clean, _modern_ (at least, for now) light theme for [Kanboard](https://kanboard.org/). Refreshes the UI with a crisp slate palette, smooth cards, and consistent spacing — without touching Kanboard's core files.
 
 ![Collage to present mobile and desktop version](docs/0_main-image.webp)
+
+## Summary
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Project structure](#project-structure)
+- [Uninstalling](#uninstalling)
+- [What could be improved](#what-could-be-improved)
+- [Licence](#licence)
+- [Screenshots](#screenshots)
 
 ## Features
 
@@ -59,4 +71,20 @@ No core files are modified. No residual effect after disabling.
 Take a look at [LICENSE](./LICENSE).
 
 ## Screenshots
-Soon
+### Desktop
+
+![Dashboard (desktop)](docs/desktop-screenshot__controller=DashboardController&action=show.png)
+
+![Project overview (desktop)](docs/desktop-screenshot__controller=ProjectOverviewController&action=show&project_id=1&search=statusopen.png)
+
+![Project modal (desktop)](docs/desktop-screenshot__controller=ProjectOverviewController&action=show&project_id=1&search=statusopen_modal.png)
+
+![Board view (desktop)](docs/desktop-screenshot__controller=BoardViewController&action=show&project_id=1.png)
+
+### Mobile
+
+![Dashboard (mobile)](docs/mobile-screenshot___controller=DashboardController&action=show%28iPhone%20SE%29.png)
+
+![Project overview (mobile)](docs/mobile-screenshot___controller=ProjectOverviewController&action=show&project_id=1&search=statusopen%28iPhone%20SE%29.png)
+
+![Board view (mobile)](docs/mobile-screenshot___controller=BoardViewController&action=show&project_id=1%28iPhone%20SE%29.png)

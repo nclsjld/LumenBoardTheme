@@ -8,6 +8,7 @@
 node_modules/
 
 # Internal docs (not for public release)
+docs/0_main-image.psd
 PRD.md
 TESTING_CHECKLIST.md
 STATUS.md
